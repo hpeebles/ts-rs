@@ -989,19 +989,11 @@ impl<K: TS, V: TS, H> TS for HashMap<K, V, H> {
     }
 
     fn name() -> String {
-        format!(
-            "{{ [key in {}]?: {} }}",
-            <K as crate::TS>::name(),
-            <V as crate::TS>::name()
-        )
+        format!("Record<{}, {}>", K::name(), V::name())
     }
 
     fn inline() -> String {
-        format!(
-            "{{ [key in {}]?: {} }}",
-            <K as crate::TS>::inline(),
-            <V as crate::TS>::inline()
-        )
+        format!("Record<{}, {}>", K::name(), V::name())
     }
 
     fn visit_dependencies(v: &mut impl TypeVisitor)
