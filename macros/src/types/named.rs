@@ -111,8 +111,8 @@ fn format_field(
         } => {
             let inner_type = extract_option_argument(&parsed_ty)?; // inner type of the optional
             match nullable {
-                true => (&parsed_ty, "?", " | undefined"),  // if it's nullable, we keep the original type
-                false => (inner_type, "?", " | undefined"), // if not, we use the Option's inner type
+                true => (&parsed_ty, "?", " | undefined | null"),  // if it's nullable, we keep the original type
+                false => (inner_type, "?", " | undefined | null"), // if not, we use the Option's inner type
             }
         }
         Optional {
